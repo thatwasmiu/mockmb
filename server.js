@@ -106,10 +106,10 @@ app.post("/api/merchant/v1/transaction", (req, res) => {
   const body = req.body;
 
   const data = {
-    // id: uuidv4().replace(/-/g, "").substring(0, 30),
-    id: "AJX014TUYI1121",
+    id: uuidv4().replace(/-/g, "").substring(0, 30),
+    // id: "AJX014TUYI1121",
     merchant: {
-      code: "MIC",
+      code: VALID_MERCHANT_CODE,
       name: "VETC Merchant"
     },
   
@@ -229,18 +229,11 @@ app.post("/api/merchant/v1/session/verify", (req, res) => {
     }
 
     const {
-        token,
-        cif,
-        sessionId,
-        fullname,
-        dob,
-        idCardNo,
-        mobile,
-        email
+        token
     } = req.body;
 
     // required fields
-    if (!token || !cif || !sessionId || !fullname) {
+    if (!token) {
         return res.status(400).json({
             code: "INVALID_BODY",
             message: "Missing required fields"
@@ -248,17 +241,20 @@ app.post("/api/merchant/v1/session/verify", (req, res) => {
     }
 
     // mock success response
+    const cif = uuidv4();
+    const sessionId = uuidv4();
+
     return res.json({
         code: "00",
         message: "Verify session success",
         data: {
             cif,
             sessionId,
-            fullname,
-            dob,
-            idCardNo,
-            mobile,
-            email,
+            fullname: "Nguyen Van A",
+            dob: "1995-05-20",
+            idCardNo: "012345678901",
+            mobile: "0901234567",
+            email: "nguyenvana@example.com",
             verified: true
         }
     });
